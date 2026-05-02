@@ -210,7 +210,9 @@ class MemoryGame {
         if (this.gameMode === 'timed') {
             const timedBar = document.getElementById('timed-bar');
             timedBar.classList.remove('hidden');
-            this.startTimedMode();
+            this.timeRemaining = this.timeLimit;
+            this.updateTimeDisplay();
+            this.updateTimedBar(100);
         } else {
             document.getElementById('timed-bar').classList.add('hidden');
         }
@@ -279,7 +281,11 @@ class MemoryGame {
         
         if (!this.gameStarted) {
             this.gameStarted = true;
-            this.startTimer();
+            if (this.gameMode === 'timed') {
+                this.startTimedMode();
+            } else {
+                this.startTimer();
+            }
         }
         
         this.playSound('flip');
@@ -575,16 +581,48 @@ class MemoryGame {
             return;
         }
         
-        container.innerHTML = records.map(record => `
-            <div class="record-item">
-                <div class="difficulty">${record.difficulty} - ${record.mode === 'timed' ? '限时' : '普通'}</div>
-                <div class="score">
-                    ${Math.floor(record.time / 60).toString().padStart(2, '0')}:${(record.time % 60).toString().padStart(2, '0')} | 
-                    ${record.moves}步 | 
-                    ${'⭐'.repeat(record.rating)}
-                </div>
-            </div>
-        `).join('');
+        const groupedRecords = {};
+        records.forEach(record => {
+            const key = `${record.difficulty}_${record.mode}`;
+            if (!groupedRecords[key]) {
+                groupedRecords[key] = record;
+            }
+        });
+        
+        const displayOrder = [
+            { diff: '4x3', mode: 'normal', label: '4×3 简单（普通模式）' },
+            { diff: '4x3', mode: 'timed', label: '4×3 简单（限时模式）' },
+            { diff: '5x4', mode: 'normal', label: '5×4 困难（普通模式）' },
+            { diff: '5x4', mode: 'timed', label: '5×4 困难（限时模式）' }
+        ];
+        
+        let html = '';
+        displayOrder.forEach(item => {
+            const key = `${item.diff}_${item.mode}`;
+            const record = groupedRecords[key];
+            
+            if (record) {
+                html += `
+                    <div class="record-item">
+                        <div class="difficulty">${item.label}</div>
+                        <div class="score">
+                            用时：${Math.floor(record.time / 60).toString().padStart(2, '0')}:${(record.time % 60).toString().padStart(2, '0')} | 
+                            步数：${record.moves} | 
+                            评级：${'⭐'.repeat(record.rating)}${'☆'.repeat(3 - record.rating)}
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="record-item empty">
+                        <div class="difficulty">${item.label}</div>
+                        <div class="score empty-score">-- 暂无记录 --</div>
+                    </div>
+                `;
+            }
+        });
+        
+        container.innerHTML = html;
     }
     
     shuffleArray(array) {
