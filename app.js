@@ -469,9 +469,14 @@ class MemoryGame {
         this.stopTimer();
         this.playSound('lose');
         
+        const timeUsed = this.timeLimit - this.timeRemaining;
+        const mins = Math.floor(timeUsed / 60);
+        const secs = timeUsed % 60;
+        
         document.getElementById('result-icon').textContent = '😢';
         document.getElementById('result-title').textContent = '时间到了！';
-        document.getElementById('result-time').textContent = '00:00';
+        document.getElementById('result-time').textContent = 
+            `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
         document.getElementById('result-moves').textContent = this.moves;
         document.getElementById('result-rating').textContent = '☆☆☆';
         document.getElementById('new-record').classList.add('hidden');
@@ -498,11 +503,29 @@ class MemoryGame {
         const movesRatio = moves / perfectMoves;
         
         let timeScore = 1;
-        if (this.gameMode !== 'timed') {
-            if (time <= 30) timeScore = 1;
-            else if (time <= 60) timeScore = 0.8;
-            else if (time <= 120) timeScore = 0.6;
-            else timeScore = 0.4;
+        
+        if (this.gameMode === 'timed') {
+            const timeUsedRatio = time / this.timeLimit;
+            
+            if (timeUsedRatio <= 0.25) {
+                timeScore = 1;
+            } else if (timeUsedRatio <= 0.5) {
+                timeScore = 0.8;
+            } else if (timeUsedRatio <= 0.75) {
+                timeScore = 0.6;
+            } else {
+                timeScore = 0.4;
+            }
+        } else {
+            if (time <= 30) {
+                timeScore = 1;
+            } else if (time <= 60) {
+                timeScore = 0.8;
+            } else if (time <= 120) {
+                timeScore = 0.6;
+            } else {
+                timeScore = 0.4;
+            }
         }
         
         let rating = 1;
