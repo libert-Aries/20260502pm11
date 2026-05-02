@@ -156,6 +156,51 @@ body {
     box-shadow: 0 15px 40px rgba(240, 147, 251, 0.5);
 }
 
+.rating-info {
+    background: rgba(240, 147, 251, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.rating-info h3 {
+    color: #f5576c;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.rating-criteria {
+    text-align: left;
+}
+
+.criteria {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 10px;
+}
+
+.criteria .stars {
+    font-size: 1.2rem;
+    min-width: 65px;
+}
+
+.criteria .desc {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.rating-criteria .hint {
+    color: #888;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    padding-left: 5px;
+    font-style: italic;
+}
+
 .best-records {
     background: rgba(102, 126, 234, 0.1);
     border-radius: 15px;
@@ -181,19 +226,41 @@ body {
 
 .record-item {
     background: white;
-    padding: 10px;
+    padding: 12px;
     border-radius: 10px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.record-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.record-item.empty {
+    opacity: 0.6;
 }
 
 .record-item .difficulty {
     font-weight: bold;
     color: #764ba2;
+    margin-bottom: 5px;
 }
 
 .record-item .score {
+    color: #555;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.record-item .score .highlight {
     color: #f5576c;
     font-weight: bold;
+}
+
+.empty-score {
+    color: #aaa !important;
+    font-style: italic;
 }
 
 .game-header {
