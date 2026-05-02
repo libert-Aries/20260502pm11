@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记忆翻牌配对游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div id="menu-screen" class="screen active">
+            <div class="menu-content">
+                <h1 class="game-title">
+                    <span class="icon">🎴</span>
+                    记忆翻牌
+                    <span class="icon">🎴</span>
+                </h1>
+                <p class="subtitle">找到所有配对的卡牌！</p>
+                
+                <div class="settings">
+                    <div class="setting-group">
+                        <label>🎮 选择难度</label>
+                        <div class="difficulty-buttons">
+                            <button class="difficulty-btn active" data-difficulty="4x3">
+                                简单 (4×3)
+                            </button>
+                            <button class="difficulty-btn" data-difficulty="5x4">
+                                困难 (5×4)
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>⏱️ 游戏模式</label>
+                        <div class="mode-buttons">
+                            <button class="mode-btn active" data-mode="normal">
+                                普通模式
+                            </button>
+                            <button class="mode-btn" data-mode="timed">
+                                限时模式
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="timed-options" class="timed-options hidden">
+                        <label>选择时间</label>
+                        <div class="time-buttons">
+                            <button class="time-btn active" data-time="60">60秒</button>
+                            <button class="time-btn" data-time="90">90秒</button>
+                            <button class="time-btn" data-time="120">120秒</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="start-btn" class="start-btn">
+                    🎯 开始游戏
+                </button>
+                
+                <div class="best-records">
+                    <h3>🏆 最佳记录</h3>
+                    <div id="records-display" class="records-grid">
+                        <p class="no-records">暂无记录</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">步数</span>
+                        <span id="moves-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">时间</span>
+                        <span id="time-count" class="stat-value">00:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">配对</span>
+                        <span id="pairs-count" class="stat-value">0/6</span>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button id="restart-btn" class="control-btn">🔄 重新开始</button>
+                    <button id="menu-btn" class="control-btn">🏠 返回菜单</button>
+                </div>
+            </div>
+            
+            <div id="game-board" class="game-board">
+            </div>
+            
+            <div id="timed-bar" class="timed-bar hidden">
+                <div class="timed-bar-inner" id="timed-bar-inner"></div>
+            </div>
+        </div>
+        
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <div id="result-icon" class="result-icon">🎉</div>
+                <h2 id="result-title">游戏完成！</h2>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <span class="result-stat-label">用时</span>
+                        <span id="result-time" class="result-stat-value">00:00</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-label">步数</span>
+                        <span id="result-moves" class="result-stat-value">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-stat-label">评级</span>
+                        <span id="result-rating" class="result-stat-value">⭐⭐⭐</span>
+                    </div>
+                </div>
+                <div id="new-record" class="new-record hidden">
+                    🏆 新纪录！
+                </div>
+                <div class="result-buttons">
+                    <button id="play-again-btn" class="result-btn primary">🔄 再玩一次</button>
+                    <button id="back-to-menu-btn" class="result-btn">🏠 返回菜单</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="particles" class="particles"></div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
